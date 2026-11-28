@@ -41,7 +41,10 @@ lista de precios elegible, cantidades, total y simulador de cuotas) · **WhatsAp
 en celular usa el menú de compartir, en computadora copia la imagen y abre WhatsApp con el texto (se pega con Ctrl+V) ·
 **Vaciar** confirma en el mismo botón (no usar `confirm()`, a veces no se muestra) · fecha de última carga bajo "Actualizar" ·
 **Imprimir etiqueta** en el detalle del producto (se agregó en otra sesión, commit `b93790c`): manda a imprimir a la TSC del local a través de un servicio
-local (`servidor_etiquetas.py`, `ETQ_URL=http://127.0.0.1:8765`). Solo funciona en la PC del local con ese servicio andando; desde otra PC o el celular no imprime.
+(`tools/servidor_etiquetas.py`, puerto 8765) que arma la etiqueta 50x25 y la envía por red a la TSC (`192.168.68.50:9100`).
+Funciona desde cualquier celular o PC de la wifi del local abriendo el catálogo por la dirección del servicio (`http://IP-de-la-PC:8765/`):
+desde GitHub Pages (https) el navegador solo deja llamar a `127.0.0.1`, o sea a la misma PC del servicio. En la versión http no andan
+compartir/copiar imagen de WhatsApp (piden https). Puesta en marcha en `tools/LEEME_etiquetas.md`.
 
 ## Nota sobre el repo
 El repo recibe commits de otros lados (la acción diaria "Actualiza productos publicados en la tienda" y otras sesiones). Antes de editar,

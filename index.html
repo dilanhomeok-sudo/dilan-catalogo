@@ -1039,7 +1039,10 @@ $('webFilter').addEventListener('change',render);
 $('btnRefresh').addEventListener('click',()=>loadData(true));
 
 // ---- Etiquetas: imprime directo en la TSC (servicio local en la PC del local) ----
-const ETQ_URL='http://127.0.0.1:8765';
+// Abierto desde la dirección del local (http://IP:8765) imprime por el mismo servicio; abierto desde GitHub Pages (https)
+// el navegador solo deja hablar con 127.0.0.1, o sea con el servicio de esta misma PC.
+const ETQ_EN_LOCAL=location.protocol==='http:'&&location.port==='8765';
+const ETQ_URL=ETQ_EN_LOCAL?'':'http://127.0.0.1:8765';
 const MAX_ETQ=200;
 let etqEnviando=false;
 function etqQty(){const n=parseInt($('mEtqQty').value,10);return Math.min(MAX_ETQ,Math.max(1,isNaN(n)?1:n));}
@@ -1074,7 +1077,9 @@ async function imprimirEtq(){
   }catch(e){
     const sinServicio=e.name==='AbortError'||e instanceof TypeError;
     etqMsg(sinServicio
-      ?'No se encontró el servicio de etiquetas en este equipo. Imprimí desde la PC del local (con la TSC) y verificá que el servicio esté iniciado.'
+      ?(ETQ_EN_LOCAL
+        ?'Se perdió la conexión con el servicio de etiquetas. Verificá que la PC del local siga prendida con el servicio iniciado.'
+        :'Desde esta dirección no se puede imprimir. Conectate a la wifi del local y abrí el catálogo por la dirección del servicio de etiquetas (http://…:8765, la que muestra la PC del local).')
       :e.message,'err');
   }finally{etqEnviando=false;$('mEtqGo').disabled=false;}
 }
