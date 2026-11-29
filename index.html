@@ -1052,7 +1052,7 @@ function cerrarEtq(){$('mEtqBox').hidden=true;etqMsg('');}
 function abrirEtq(){
   const p=allProducts[modalIdx];if(!p)return;
   $('mEtqNombre').value=p.name.toUpperCase().replace(/\s+/g,' ').trim();
-  $('mEtqQty').value=Math.min(MAX_ETQ,Math.max(1,p.stock||1));
+  $('mEtqQty').value=1;
   etqBoton();etqMsg('');
   $('mEtqBox').hidden=false;
   $('mEtqBox').scrollIntoView({block:'nearest',behavior:'smooth'});
