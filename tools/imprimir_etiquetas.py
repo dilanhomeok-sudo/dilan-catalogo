@@ -103,15 +103,22 @@ def calibracion():
     return img
 
 
-XOFF = int(os.environ.get("TSPL_XOFF", "0"))  # puntos; negativo = corre la impresión a la izquierda
-YOFF = int(os.environ.get("TSPL_YOFF", "0"))
+# Corrimiento en puntos (8 por mm). Por red, medido con la etiqueta de calibración (29/11/2026): el marco quedaba
+# a 2 mm del borde izquierdo y 8 mm del derecho, 0,5 mm del borde de arriba y 3 mm del de abajo -> +3 mm y +1,25 mm
+# lo dejan centrado. Por el spooler de Windows el área ya estaba calibrada, así que ahí sigue en 0.
+OFFSET_RED = (24, 10)
+XOFF = int(os.environ["TSPL_XOFF"]) if "TSPL_XOFF" in os.environ else None  # puntos; negativo = a la izquierda
+YOFF = int(os.environ["TSPL_YOFF"]) if "TSPL_YOFF" in os.environ else None
 
 
-def tspl(img, copias):
+def tspl(img, copias, red=True):
     wb = W // 8
+    base = OFFSET_RED if red else (0, 0)
+    x = base[0] if XOFF is None else XOFF
+    y = base[1] if YOFF is None else YOFF
     data = img.tobytes()  # 1 = blanco, 0 = negro (lo que espera BITMAP modo 0)
     head = (f"SIZE 50 mm,25 mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nSHIFT 0\r\nCLS\r\n"
-            f"BITMAP {XOFF},{YOFF},{wb},{H},0,").encode()
+            f"BITMAP {x},{y},{wb},{H},0,").encode()
     return head + data + f"\r\nPRINT {copias},1\r\n".encode()
 
 
@@ -157,7 +164,7 @@ def main():
     if a.items == "calibrar":
         img = calibracion()
         img.save("calibracion.png")
-        enviar(tspl(img, 1), a.ip, a.printer)
+        enviar(tspl(img, 1, bool(a.ip)), a.ip, a.printer)
         return print("Etiqueta de calibración enviada")
     hoy = datetime.date.today()
     fecha = a.fecha or f"{hoy.day}/{hoy.month}/{hoy.year}"
@@ -172,7 +179,7 @@ def main():
         img.save(os.path.join(prev, f"{it['sku']}.png"))
         n = int(it.get("copias", 1))
         if not a.no_print:
-            enviar(tspl(img, n), a.ip, a.printer)
+            enviar(tspl(img, n, bool(a.ip)), a.ip, a.printer)
         total += n
         print(f"{it['sku']}: {n} copias {'(solo vista previa)' if a.no_print else 'enviadas'}")
     print("Total:", total)
