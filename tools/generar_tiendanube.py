@@ -37,7 +37,7 @@ def productos_de(pagina):
 
     Cada producto trae sus datos en dos lugares: el JSON-LD (sku + link) y, si tiene variantes, data-variants.
     Se usan los dos para no perder ninguno."""
-    bloques = re.split(r'(?=class="js-item-product)', pagina)[1:]
+    bloques = re.split(r'(?=<[a-zA-Z]+[^>]*\bclass="[^"]*\bjs-item-product\b)', pagina)[1:]
     out = []
     for b in bloques:
         skus, url = [], None
