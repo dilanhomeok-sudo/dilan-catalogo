@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catálogo · Dilan Home</title>
 <meta name="color-scheme" content="light">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,9 +46,8 @@ button,input,select{font:inherit;color:inherit}
 /* Encabezado */
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:14px}
 .brand{display:flex;align-items:center;text-decoration:none}
-/* El logo viene con margen transparente: se recorta a su contenido (315×45 dentro de 359×144). */
-.logo{--s:.7;display:block;position:relative;overflow:hidden;flex:none;width:calc(315px*var(--s));height:calc(45px*var(--s))}
-.logo img{position:absolute;max-width:none;height:auto;width:calc(359px*var(--s));left:calc(-21px*var(--s));top:calc(-46px*var(--s))}
+.logo{display:block;flex:none;line-height:0}
+.logo img{display:block;height:32px;width:auto}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:var(--brown);border:1px solid var(--brown);border-radius:var(--r);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--brown-2)}
 .act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -239,7 +240,7 @@ body.has-fab .list{margin-bottom:104px}
   .wrap{padding:0 14px}
   .st-hora{display:none}
   .top{padding-top:12px;padding-bottom:12px}
-  .logo{--s:.6}
+  .logo img{height:28px}
   .finder .wrap{gap:10px}
   .count{display:none}
   .cols{display:none}
@@ -296,7 +297,7 @@ body.has-fab .list{margin-bottom:104px}
 </div>
 
 <header class="wrap top">
-  <a class="brand" href="./"><span class="logo"><img src="logo.webp" alt="Dilan Home" width="359" height="144"></span></a>
+  <a class="brand" href="./"><span class="logo"><img src="logo-dilan-home.png" alt="Dilan Home" width="515" height="102"></span></a>
   <div class="act">
     <button class="btn" id="btnRefresh" type="button" title="Volver a leer la planilla">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -1153,7 +1154,7 @@ async function crearImagenPresupuesto(){
   const F='"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   try{await Promise.all([document.fonts.load(`800 24px ${F}`),document.fonts.load(`600 20px ${F}`),document.fonts.load(`500 20px ${F}`)]);}catch(e){}
   const cargar=src=>new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
-  const [logo,...fotos]=await Promise.all([cargar('logo.webp'),...items.map(({p})=>p.img?cargar(imgResized(p.img,240)):null)]);
+  const [logo,...fotos]=await Promise.all([cargar('logo-dilan-home.png'),...items.map(({p})=>p.img?cargar(imgResized(p.img,240)):null)]);
 
   const W=900,PAD=36,ROW=124,HEAD=112,S=2;
   const pie=[];
@@ -1169,7 +1170,7 @@ async function crearImagenPresupuesto(){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);
 
   // Encabezado
-  if(logo){const k=logo.naturalWidth/359, lw=315*.62;c.drawImage(logo,21*k,46*k,315*k,45*k,PAD,34,lw,45*.62);}
+  if(logo){const lh=32, lw=lh*logo.naturalWidth/logo.naturalHeight;c.drawImage(logo,PAD,32,lw,lh);}
   c.textBaseline='alphabetic';c.fillStyle='#1a1a1a';c.textAlign='right';
   c.font=`800 30px ${F}`;c.fillText('Presupuesto',W-PAD,56);
   c.font=`500 17px ${F}`;c.fillStyle='#767676';c.fillText(new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'long',year:'numeric'}),W-PAD,82);
